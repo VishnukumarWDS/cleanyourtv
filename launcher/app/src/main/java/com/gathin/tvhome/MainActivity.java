@@ -1019,7 +1019,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
                         .addTransportType(NetworkCapabilities.TRANSPORT_VPN)
                         .removeCapability(NetworkCapabilities.NET_CAPABILITY_NOT_VPN)
                         .build(), vpnCallback);
-            } catch (SecurityException | RuntimeException ignored) {
+            } catch (RuntimeException ignored) {
             }
         }
         // Not after recreate(): the launch intent survives it and would open the settings again.
@@ -1475,11 +1475,11 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         if (cm != null) {
             try {
                 cm.unregisterNetworkCallback(networkCallback);
-            } catch (IllegalArgumentException | SecurityException | RuntimeException ignored) {
+            } catch (RuntimeException ignored) {
             }
             try {
                 cm.unregisterNetworkCallback(vpnCallback);
-            } catch (IllegalArgumentException | SecurityException | RuntimeException ignored) {
+            } catch (RuntimeException ignored) {
             }
         }
     }

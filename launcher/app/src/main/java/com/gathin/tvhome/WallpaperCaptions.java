@@ -1,5 +1,13 @@
 package com.gathin.tvhome;
 
+
+
+
+
+import java.util.ArrayList;
+import java.io.InputStreamReader;
+import java.io.FileInputStream;
+import java.io.BufferedReader;
 import java.io.File;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -42,7 +50,7 @@ final class WallpaperCaptions {
         File file = folder == null ? null : new File(folder, FILE_NAME);
         if (file == null || !file.isFile() || file.length() > 256 * 1024) return Collections.emptyMap();
         try {
-            return parse(Files.readAllLines(file.toPath(), StandardCharsets.UTF_8));
+            return parse(readAllLinesCompat(file));
         } catch (Exception e) {
             return Collections.emptyMap();
         }

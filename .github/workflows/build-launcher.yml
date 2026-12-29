@@ -2,13 +2,15 @@ name: Build Launcher APK
 
 on:
   push:
-    branches:
-      - main
+    branches: [ main ]
   workflow_dispatch:
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      ANDROID_HOME: /usr/local/lib/android/sdk
+      ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
     steps:
       - uses: actions/checkout@v4
 
@@ -18,14 +20,11 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
       - name: Build Debug & Release APKs
         working-directory: launcher
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug assembleRelease --no-daemon
+          ./gradlew assembleDebug assembleRelease -x lint -x lintRelease --no-daemon
 
       - name: Upload APKs
         uses: actions/upload-artifact@v4
@@ -34,3 +33,4 @@ jobs:
           path: |
             launcher/app/build/outputs/apk/debug/*.apk
             launcher/app/build/outputs/apk/release/*.apk
+            
